@@ -1,0 +1,27 @@
+{
+  "name": "software-engineering-project",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bradyn Strickland\r     Rick Bryce\r     Samir Enain\r     Braden Davidson\r     Seth Wilson",
+  "main": "node.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Bradyst/Software-engineering-project.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Bradyst/Software-engineering-project/issues"
+  },
+  "homepage": "https://github.com/Bradyst/Software-engineering-project#readme",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "markdown-it": "^14.1.0",
+    "openai": "^5.23.2",
+    "puppeteer": "^24.22.2"
+  }
+}

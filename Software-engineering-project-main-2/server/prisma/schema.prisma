@@ -1,0 +1,111 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Assessments {
+  assessmentId Int      @id @default(autoincrement())
+  title        String
+  description  String?
+  classId      Int?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  isPublished  Boolean  @default(false)
+  timeLimitMin Int?
+
+  createdByUserId Int
+  createdByUser   Users @relation("UserAssessments", fields: [createdByUserId],references:[userId])
+
+  class     Classes?        @relation(fields: [classId], references: [classId])
+  questions Questions[]
+  attempts  ExamAttempts[]
+
+  @@map("Assessments")
+}
+
+model Classes {
+  classId      Int           @id @default(autoincrement())
+  instructorId Int
+  classCode    String        @unique(map: "classCode") @db.VarChar(50)
+  name         String        @db.VarChar(255)
+  createdAt    DateTime?     @default(now()) @db.Timestamp(0)
+  Assessments  Assessments[]
+  Users        Users         @relation(fields: [instructorId], references: [userId], onDelete: Cascade, onUpdate: NoAction, map: "Classes_ibfk_1")
+  Enrollments  Enrollments[]
+
+  @@index([instructorId], map: "instructorId")
+}
+
+model Enrollments {
+  enrollmentId Int       @id @default(autoincrement())
+  classId      Int
+  studentId    Int
+  enrolledAt   DateTime? @default(now()) @db.Timestamp(0)
+
+  Classes      Classes   @relation(fields: [classId], references: [classId], onDelete: Cascade, onUpdate: NoAction, map: "Enrollments_ibfk_1")
+  Users        Users     @relation(fields: [studentId], references: [userId], onDelete: Cascade, onUpdate: NoAction, map: "Enrollments_ibfk_2")
+
+  @@unique([classId, studentId], map: "classId")
+  @@index([studentId], map: "studentId")
+}
+
+model ExamAttempts {
+  attemptId     Int         @id @default(autoincrement())
+  assessmentId  Int
+  studentId     Int
+  responses     Json?
+  score         Decimal?    @db.Decimal(5, 2)
+  startedAt     DateTime?   @default(now()) @db.Timestamp(0)
+  submittedAt   DateTime?   @db.Timestamp(0)
+  timeLimitMins Int?
+
+  Assessments   Assessments @relation(fields: [assessmentId], references: [assessmentId], onDelete: Cascade, onUpdate: NoAction, map: "ExamAttempts_ibfk_1")
+  Users         Users       @relation(fields: [studentId], references: [userId], onDelete: Cascade, onUpdate: NoAction, map: "ExamAttempts_ibfk_2")
+
+  @@index([assessmentId], map: "assessmentId")
+  @@index([studentId], map: "studentId")
+}
+
+model Questions {
+  questionId   Int            @id @default(autoincrement())
+  assessmentId Int
+  text         String         @db.Text
+  type         Questions_type
+  options      Json?
+  answer       Json?
+  difficulty   Int?           @default(1)
+  createdAt    DateTime?      @default(now()) @db.Timestamp(0)
+
+  Assessments  Assessments    @relation(fields: [assessmentId], references: [assessmentId], onDelete: Cascade, onUpdate: NoAction, map: "Questions_ibfk_1")
+
+  @@index([assessmentId], map: "assessmentId")
+}
+
+model Users {
+  userId       Int            @id @default(autoincrement())
+  username     String          @db.VarChar(255)
+  email        String         @unique(map: "email") @db.VarChar(255)
+  passwordHash String?        @db.VarChar(255)
+  role         Users_role     @default(STUDENT)
+  createdAt    DateTime?      @default(now()) @db.Timestamp(0)
+
+  Classes      Classes[]
+  Enrollments  Enrollments[]
+  ExamAttempts ExamAttempts[]
+
+  createedAssessments Assessments[] @relation("UserAssessments")
+}
+
+enum Users_role {
+  STUDENT
+  INSTRUCTOR
+}
+
+enum Questions_type {
+  MCQ
+  FREE_RESPONSE
+}

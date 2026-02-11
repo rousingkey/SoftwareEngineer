@@ -1,0 +1,13 @@
+node .\node_modules\next\dist\bin\next dev -p 3000 ##command to run the frontend
+node ./node_modules/next/dist/bin/next dev -p 3000
+
+node chat.mjs ##command to run the backend
+server password: rootpassword
+
+Server login:
+
+System: MySQL
+Server: MySQL
+Username: app
+Password:app
+Database: testtaker

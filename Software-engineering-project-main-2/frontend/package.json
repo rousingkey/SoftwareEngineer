@@ -1,0 +1,33 @@
+{
+  "name": "testtaker-ui",
+  "version": "1.0.0",
+  "description": "Bradyn Strickland     Rick Bryce     Samir Enain     Braden Davidson     Seth Wilson",
+  "main": "index.js",
+  "prisma": {
+    "schema": "../server/prisma/schema.prisma"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "6.18.0",
+    "dotenv": "^17.2.3",
+    "katex": "^0.16.25",
+    "mysql2": "^3.15.3",
+    "next": "^15.5.4",
+    "nodemailer": "^7.0.10",
+    "openai": "^6.8.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1",
+    "react-markdown": "^10.1.0"
+  },
+  "devDependencies": {
+    "prisma": "6.18.0"
+  }
+}
